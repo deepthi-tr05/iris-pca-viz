@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iris PCA Visualizer | ML Dimensionality Reduction</title>
+  <meta name="description" content="Interactive Principal Component Analysis (PCA) visualization of the Iris dataset. Explore dimensionality reduction and species clustering in 2D space." />
+  <meta name="keywords" content="Iris dataset, PCA, machine learning, dimensionality reduction, data visualization, scikit-learn" />
+  <meta property="og:title" content="Iris PCA Visualizer" />
+  <meta property="og:description" content="Interactive PCA visualization of the classic Iris dataset using JavaScript and Chart.js" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="13" stroke="url(#grad1)" stroke-width="2"/>
+            <circle cx="9" cy="11" r="3" fill="#a78bfa"/>
+            <circle cx="19" cy="9" r="2.5" fill="#34d399"/>
+            <circle cx="14" cy="19" r="2" fill="#60a5fa"/>
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="28" y2="28">
+                <stop offset="0%" stop-color="#a78bfa"/>
+                <stop offset="100%" stop-color="#60a5fa"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">IrisPCA</span>
+      </div>
+      <nav class="nav">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#chart-section" class="nav-link">Visualizer</a>
+        <a href="#stats-section" class="nav-link">Stats</a>
+        <a href="#about-section" class="nav-link">About</a>
+      </nav>
+      <a href="https://github.com/deepthi-tr05/iris-pca-viz" target="_blank" class="github-btn" id="github-header-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Machine Learning • Dimensionality Reduction
+      </div>
+      <h1 class="hero-title">
+        Iris Dataset<br/>
+        <span class="gradient-text">PCA Visualizer</span>
+      </h1>
+      <p class="hero-subtitle">
+        Explore how Principal Component Analysis reduces the classic 4-dimensional Iris dataset into a stunning 2D visualization — revealing hidden structure and species clusters at a glance.
+      </p>
+      <div class="hero-actions">
+        <a href="#chart-section" class="btn-primary" id="explore-btn">
+          <span>Explore Visualization</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://github.com/deepthi-tr05/iris-pca-viz" target="_blank" class="btn-secondary" id="view-code-btn">
+          View Source Code
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-number">150</span>
+          <span class="stat-label">Samples</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-number">4</span>
+          <span class="stat-label">Features</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-number">3</span>
+          <span class="stat-label">Species</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-number">2D</span>
+          <span class="stat-label">PCA Output</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="scatter-preview" id="mini-preview"></div>
+    </div>
+  </section>
+
+  <!-- Chart Section -->
+  <section class="chart-section" id="chart-section">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-tag">Interactive</div>
+        <h2 class="section-title">PCA Scatter Plot</h2>
+        <p class="section-desc">Each point represents one flower sample projected onto the first two principal components. Hover to inspect individual data points.</p>
+      </div>
+
+      <div class="chart-wrapper">
+        <div class="chart-controls">
+          <div class="control-group">
+            <span class="control-label">Point Size</span>
+            <input type="range" id="pointSize" min="3" max="12" value="6" class="slider" />
+            <span class="control-value" id="pointSizeVal">6</span>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Opacity</span>
+            <input type="range" id="opacity" min="30" max="100" value="80" class="slider" />
+            <span class="control-value" id="opacityVal">80%</span>
+          </div>
+          <div class="legend-toggles" id="legendToggles">
+            <button class="legend-btn active" data-species="setosa" id="toggle-setosa">
+              <span class="legend-dot" style="background:#a78bfa;"></span>Setosa
+            </button>
+            <button class="legend-btn active" data-species="versicolor" id="toggle-versicolor">
+              <span class="legend-dot" style="background:#34d399;"></span>Versicolor
+            </button>
+            <button class="legend-btn active" data-species="virginica" id="toggle-virginica">
+              <span class="legend-dot" style="background:#60a5fa;"></span>Virginica
+            </button>
+          </div>
+          <button class="reset-btn" id="resetBtn">↺ Reset</button>
+        </div>
+        <div class="canvas-container">
+          <canvas id="pcaChart"></canvas>
+        </div>
+        <div class="chart-footer">
+          <span class="axis-note">PC1 captures ~72.8% variance | PC2 captures ~23.0% variance | Total: 95.8%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section" id="stats-section">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-tag">Analysis</div>
+        <h2 class="section-title">Dataset Statistics</h2>
+        <p class="section-desc">Key metrics about the Iris dataset and PCA decomposition results.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card" id="stat-card-variance">
+          <div class="stat-card-icon">📊</div>
+          <div class="stat-card-content">
+            <div class="stat-card-value">95.8%</div>
+            <div class="stat-card-label">Variance Explained</div>
+            <div class="stat-card-desc">By first 2 principal components</div>
+          </div>
+          <div class="stat-bar">
+            <div class="stat-bar-fill" style="width:95.8%"></div>
+          </div>
+        </div>
+        <div class="stat-card" id="stat-card-pc1">
+          <div class="stat-card-icon">🔵</div>
+          <div class="stat-card-content">
+            <div class="stat-card-value">72.8%</div>
+            <div class="stat-card-label">PC1 Variance</div>
+            <div class="stat-card-desc">Primary component</div>
+          </div>
+          <div class="stat-bar">
+            <div class="stat-bar-fill pc1-fill" style="width:72.8%"></div>
+          </div>
+        </div>
+        <div class="stat-card" id="stat-card-pc2">
+          <div class="stat-card-icon">🟢</div>
+          <div class="stat-card-content">
+            <div class="stat-card-value">23.0%</div>
+            <div class="stat-card-label">PC2 Variance</div>
+            <div class="stat-card-desc">Secondary component</div>
+          </div>
+          <div class="stat-bar">
+            <div class="stat-bar-fill pc2-fill" style="width:23%"></div>
+          </div>
+        </div>
+        <div class="stat-card" id="stat-card-cluster">
+          <div class="stat-card-icon">🎯</div>
+          <div class="stat-card-content">
+            <div class="stat-card-value">50/50/50</div>
+            <div class="stat-card-label">Samples per Species</div>
+            <div class="stat-card-desc">Perfectly balanced dataset</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Species breakdown -->
+      <div class="species-grid">
+        <div class="species-card setosa-card" id="setosa-info">
+          <div class="species-header">
+            <div class="species-color-dot" style="background:#a78bfa;"></div>
+            <h3 class="species-name">Iris Setosa</h3>
+            <span class="species-badge">50 samples</span>
+          </div>
+          <div class="species-stats">
+            <div class="sp-stat"><span>Sepal Length</span><strong>5.01 cm</strong></div>
+            <div class="sp-stat"><span>Sepal Width</span><strong>3.42 cm</strong></div>
+            <div class="sp-stat"><span>Petal Length</span><strong>1.46 cm</strong></div>
+            <div class="sp-stat"><span>Petal Width</span><strong>0.24 cm</strong></div>
+          </div>
+          <div class="species-cluster-note">✓ Linearly separable from others</div>
+        </div>
+        <div class="species-card versicolor-card" id="versicolor-info">
+          <div class="species-header">
+            <div class="species-color-dot" style="background:#34d399;"></div>
+            <h3 class="species-name">Iris Versicolor</h3>
+            <span class="species-badge">50 samples</span>
+          </div>
+          <div class="species-stats">
+            <div class="sp-stat"><span>Sepal Length</span><strong>5.94 cm</strong></div>
+            <div class="sp-stat"><span>Sepal Width</span><strong>2.77 cm</strong></div>
+            <div class="sp-stat"><span>Petal Length</span><strong>4.26 cm</strong></div>
+            <div class="sp-stat"><span>Petal Width</span><strong>1.33 cm</strong></div>
+          </div>
+          <div class="species-cluster-note">⚠ Slight overlap with Virginica</div>
+        </div>
+        <div class="species-card virginica-card" id="virginica-info">
+          <div class="species-header">
+            <div class="species-color-dot" style="background:#60a5fa;"></div>
+            <h3 class="species-name">Iris Virginica</h3>
+            <span class="species-badge">50 samples</span>
+          </div>
+          <div class="species-stats">
+            <div class="sp-stat"><span>Sepal Length</span><strong>6.59 cm</strong></div>
+            <div class="sp-stat"><span>Sepal Width</span><strong>2.97 cm</strong></div>
+            <div class="sp-stat"><span>Petal Length</span><strong>5.55 cm</strong></div>
+            <div class="sp-stat"><span>Petal Width</span><strong>2.03 cm</strong></div>
+          </div>
+          <div class="species-cluster-note">⚠ Slight overlap with Versicolor</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about-section">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-tag">Learn</div>
+        <h2 class="section-title">How PCA Works</h2>
+        <p class="section-desc">Principal Component Analysis in 4 simple steps</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card" id="step-1">
+          <div class="step-number">01</div>
+          <div class="step-icon">📐</div>
+          <h3 class="step-title">Standardize Data</h3>
+          <p class="step-desc">Scale features to zero mean and unit variance so no single feature dominates the analysis.</p>
+        </div>
+        <div class="step-card" id="step-2">
+          <div class="step-number">02</div>
+          <div class="step-icon">🔀</div>
+          <h3 class="step-title">Covariance Matrix</h3>
+          <p class="step-desc">Compute the covariance matrix to understand how features vary with respect to each other.</p>
+        </div>
+        <div class="step-card" id="step-3">
+          <div class="step-number">03</div>
+          <div class="step-icon">🎯</div>
+          <h3 class="step-title">Eigenvectors & Values</h3>
+          <p class="step-desc">Find eigenvectors (principal components) and eigenvalues that capture maximum variance.</p>
+        </div>
+        <div class="step-card" id="step-4">
+          <div class="step-number">04</div>
+          <div class="step-icon">📉</div>
+          <h3 class="step-title">Project to 2D</h3>
+          <p class="step-desc">Transform the original 4D data onto the top 2 principal components to create the 2D plot.</p>
+        </div>
+      </div>
+
+      <div class="code-block-wrapper" id="code-section">
+        <div class="code-block-header">
+          <span class="code-lang">Python • scikit-learn</span>
+          <button class="copy-btn" id="copyCodeBtn" onclick="copyCode()">Copy Code</button>
+        </div>
+        <pre class="code-block"><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">from</span> sklearn.datasets <span class="kw">import</span> load_iris
+<span class="kw">from</span> sklearn.decomposition <span class="kw">import</span> PCA
+
+<span class="cm"># Load and transform Iris data</span>
+iris = load_iris()
+X_pca = PCA(n_components=<span class="num">2</span>).fit_transform(iris.data)
+df = pd.DataFrame(X_pca, columns=[<span class="str">'PC1'</span>, <span class="str">'PC2'</span>])
+df[<span class="str">'target'</span>] = iris.target
+
+<span class="cm"># Plot each species</span>
+<span class="kw">for</span> i, c <span class="kw">in</span> enumerate([<span class="str">'m'</span>, <span class="str">'g'</span>, <span class="str">'b'</span>]):
+    d = df[df[<span class="str">'target'</span>] == i]
+    plt.scatter(d[<span class="str">'PC1'</span>], d[<span class="str">'PC2'</span>], color=c, label=iris.target_names[i])
+
+plt.legend()
+plt.show()</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <div class="logo-icon small">
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="13" stroke="url(#grad2)" stroke-width="2"/>
+            <circle cx="9" cy="11" r="3" fill="#a78bfa"/>
+            <circle cx="19" cy="9" r="2.5" fill="#34d399"/>
+            <circle cx="14" cy="19" r="2" fill="#60a5fa"/>
+            <defs>
+              <linearGradient id="grad2" x1="0" y1="0" x2="28" y2="28">
+                <stop offset="0%" stop-color="#a78bfa"/>
+                <stop offset="100%" stop-color="#60a5fa"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span>IrisPCA Visualizer</span>
+      </div>
+      <p class="footer-desc">Built with ❤️ using vanilla HTML/CSS/JS + Chart.js. Data from the classic Fisher Iris dataset (1936).</p>
+      <div class="footer-links">
+        <a href="https://github.com/deepthi-tr05/iris-pca-viz" target="_blank" id="footer-github">GitHub</a>
+        <a href="https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html" target="_blank" id="sklearn-link">scikit-learn Docs</a>
+        <a href="https://archive.ics.uci.edu/ml/datasets/iris" target="_blank" id="dataset-link">Dataset Source</a>
+      </div>
+      <p class="footer-copy">© 2026 Iris PCA Visualizer • Deepthi</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
