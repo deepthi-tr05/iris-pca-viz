@@ -11,7 +11,7 @@
 
 **An interactive, visually stunning web app that visualizes Principal Component Analysis (PCA) on the classic Fisher Iris dataset.**
 
-[🚀 Live Demo](https://deepthi-tr05.github.io/iris-pca-viz/) • [📊 View Chart](https://deepthi-tr05.github.io/iris-pca-viz/#chart-section) • [💻 Source Code](https://github.com/deepthi-tr05/iris-pca-viz)
+[🚀 Live Demo](https://iris-pca-viz-ml.vercel.app/)
 
 </div>
 
